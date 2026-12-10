@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cost Estimator - BuildSmart</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Cost Estimator CSS -->
+    <link rel="stylesheet" href="{{  url_for('static',filename='cost-estimator.css')  }}">
+
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <!-- Logo -->
+
+            <a href="index.html" class="logo-area">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-house-chimney"></i>
+                </div>
+
+                <div class="logo-text">
+
+                    <h2>
+                        Build<span>Smart</span>
+                    </h2>
+
+                    <p>PLAN SMART. BUILD BETTER.</p>
+
+                </div>
+
+            </a>
+
+
+            <!-- Navigation -->
+
+            <nav class="nav-menu">
+
+                <a href="/home">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <a href="cost-estimator" class="active">
+                    Cost Estimator
+                </a>
+
+                <a href="products">
+                    Products
+                </a>
+
+                <a href="workers">
+                    Workers
+                </a>
+                
+                <a href="about-us">
+                    About Us
+                </a>
+
+            </nav>
+
+
+            <!-- Login / Register -->
+
+            <div class="nav-buttons">
+
+                <a href="login" class="login-btn">
+                    <i class="fa-regular fa-user"></i>
+                    Login
+                </a>
+
+                <a href="register" class="register-btn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Register
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main>
+
+        <div class="container estimator-container">
+
+            <div id="pdfContent" class="estimator-grid">
+
+
+                <!-- ================= LEFT FORM ================= -->
+
+                <section class="calculator-card">
+
+                    <div class="section-title">
+
+                        <div class="title-icon">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+
+                        <div>
+                            <h1>Construction Estimator</h1>
+                            <p>Calculate your approximate house construction cost.</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- AREA -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Built-up Area per floor:
+                            <strong>
+                                <span id="areaVal">1200</span> Sq. Ft
+                            </strong>
+                        </label>
+
+                        <input
+                            type="range"
+                            id="areaSlider"
+                            min="500"
+                            max="5000"
+                            value="1200"
+                            step="50"
+                            oninput="document.getElementById('areaVal').innerText = this.value"
+                        >
+
+                        <div class="range-values">
+                            <span>500 Sq. Ft</span>
+                            <span>5000 Sq. Ft</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUALITY -->
+
+                    <div class="form-group">
+
+                        <label class="main-label">
+                            Quality & Finishing Tier:
+                        </label>
+
+
+                        <label class="option-box">
+
+                            <input type="radio" name="tier" value="1800">
+
+                            <div>
+                                <strong>Basic</strong>
+                                <span>₹1,800 / sq.ft</span>
+                            </div>
+
+                        </label>
+
+
+                        <label class="option-box selected">
+
+                            <input type="radio" name="tier" value="2200" checked>
+
+                            <div>
+                                <strong>Premium</strong>
+                                <span>₹2,200 / sq.ft</span>
+                            </div>
+
+                            <span class="recommended">
+                                Recommended
+                            </span>
+
+                        </label>
+
+
+                        <label class="option-box">
+
+                            <input type="radio" name="tier" value="2800">
+
+                            <div>
+                                <strong>Luxury</strong>
+                                <span>₹2,800 / sq.ft</span>
+                            </div>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- FLOORS -->
+
+                    <div class="form-group">
+
+                        <label class="main-label">
+                            Number of Floors:
+                        </label>
+
+                        <select id="floors">
+
+                            <option value="1">
+                                Ground Floor Only (G)
+                            </option>
+
+                            <option value="2">
+                                G + 1 Floor
+                            </option>
+
+                            <option value="3">
+                                G + 2 Floors
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ADDONS -->
+
+                    <div class="form-group">
+
+                        <label class="main-label">
+                            Optional Add-ons:
+                        </label>
+
+
+                        <label class="option-box">
+
+                            <input
+                                type="checkbox"
+                                id="addon1"
+                                value="120000"
+                            >
+
+                            <div>
+                                <strong>Borewell & Pump</strong>
+                                <span>₹1.2L</span>
+                            </div>
+
+                        </label>
+
+
+                        <label class="option-box">
+
+                            <input
+                                type="checkbox"
+                                id="addon2"
+                                value="80000"
+                            >
+
+                            <div>
+                                <strong>Underground Sump & Tank</strong>
+                                <span>₹80k</span>
+                            </div>
+
+                        </label>
+
+
+                        <label class="option-box">
+
+                            <input
+                                type="checkbox"
+                                id="addon3"
+                                value="100000"
+                            >
+
+                            <div>
+                                <strong>Compound Wall & Gate</strong>
+                                <span>₹1L</span>
+                            </div>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- CALCULATE -->
+
+                    <button
+                        class="calculate-btn"
+                        onclick="calculateCost()"
+                    >
+
+                        <i class="fa-solid fa-calculator"></i>
+
+                        Calculate Cost
+
+                    </button>
+
+                </section>
+
+
+
+                <!-- ================= RESULT ================= -->
+
+                <section
+                    id="resultSection"
+                    class="result-card hidden"
+                >
+
+                    <div>
+
+                        <div class="result-title">
+
+                            <i class="fa-solid fa-chart-pie"></i>
+
+                            <h2>Estimated Budget</h2>
+
+                        </div>
+
+
+                        <!-- TOTAL -->
+
+                        <div class="total-box">
+
+                            <p>
+                                GRAND TOTAL ESTIMATE
+                            </p>
+
+                            <h2 id="grandTotal">
+                                ₹ 0
+                            </h2>
+
+                        </div>
+
+
+                        <!-- BREAKDOWN -->
+
+                        <h3 class="breakdown-title">
+                            <i class="fa-solid fa-thumbtack"></i>
+                            Cost Breakdown
+                        </h3>
+
+
+                        <div class="breakdown">
+
+
+                            <div>
+                                <span>Cement & Steel (30%)</span>
+                                <strong id="mat1">₹ 0</strong>
+                            </div>
+
+
+                            <div>
+                                <span>Labour Charges (25%)</span>
+                                <strong id="mat2">₹ 0</strong>
+                            </div>
+
+
+                            <div>
+                                <span>Bricks & Sand (12%)</span>
+                                <strong id="mat3">₹ 0</strong>
+                            </div>
+
+
+                            <div>
+                                <span>Tiles & Flooring (10%)</span>
+                                <strong id="mat4">₹ 0</strong>
+                            </div>
+
+
+                            <div>
+                                <span>Doors & Windows (10%)</span>
+                                <strong id="mat5">₹ 0</strong>
+                            </div>
+
+
+                            <div>
+                                <span>Plumbing & Electrical (8%)</span>
+                                <strong id="mat6">₹ 0</strong>
+                            </div>
+
+
+                            <div>
+                                <span>Painting & Finishing (5%)</span>
+                                <strong id="mat7">₹ 0</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PDF BUTTON -->
+
+                    <button
+                        class="pdf-btn"
+                        onclick="downloadPDF()"
+                    >
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                        Download Report
+
+                    </button>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        function calculateCost() {
+
+            const area =
+                parseInt(
+                    document.getElementById("areaSlider").value
+                );
+
+
+            const rate =
+                parseInt(
+                    document.querySelector(
+                        'input[name="tier"]:checked'
+                    ).value
+                );
+
+
+            const floors =
+                parseInt(
+                    document.getElementById("floors").value
+                );
+
+
+            let total =
+                area * rate * floors;
+
+
+            /* ADDONS */
+
+            if (
+                document.getElementById("addon1").checked
+            ) {
+
+                total +=
+                    parseInt(
+                        document.getElementById("addon1").value
+                    );
+
+            }
+
+
+            if (
+                document.getElementById("addon2").checked
+            ) {
+
+                total +=
+                    parseInt(
+                        document.getElementById("addon2").value
+                    );
+
+            }
+
+
+            if (
+                document.getElementById("addon3").checked
+            ) {
+
+                total +=
+                    parseInt(
+                        document.getElementById("addon3").value
+                    );
+
+            }
+
+
+            /* GRAND TOTAL */
+
+            document.getElementById("grandTotal").innerText =
+                "₹ " + total.toLocaleString("en-IN");
+
+
+            /* BREAKDOWN */
+
+            document.getElementById("mat1").innerText =
+                "₹ " +
+                Math.round(total * 0.30)
+                    .toLocaleString("en-IN");
+
+
+            document.getElementById("mat2").innerText =
+                "₹ " +
+                Math.round(total * 0.25)
+                    .toLocaleString("en-IN");
+
+
+            document.getElementById("mat3").innerText =
+                "₹ " +
+                Math.round(total * 0.12)
+                    .toLocaleString("en-IN");
+
+
+            document.getElementById("mat4").innerText =
+                "₹ " +
+                Math.round(total * 0.10)
+                    .toLocaleString("en-IN");
+
+
+            document.getElementById("mat5").innerText =
+                "₹ " +
+                Math.round(total * 0.10)
+                    .toLocaleString("en-IN");
+
+
+            document.getElementById("mat6").innerText =
+                "₹ " +
+                Math.round(total * 0.08)
+                    .toLocaleString("en-IN");
+
+
+            document.getElementById("mat7").innerText =
+                "₹ " +
+                Math.round(total * 0.05)
+                    .toLocaleString("en-IN");
+
+
+            /* SHOW RESULT */
+
+            const resultCard =
+                document.getElementById("resultSection");
+
+            resultCard.classList.remove("hidden");
+
+        }
+
+
+        /* ================= PDF ================= */
+
+        function downloadPDF() {
+
+            const element =
+                document.getElementById("pdfContent");
+
+
+            const opt = {
+
+                margin: 0.3,
+
+                filename:
+                    "BuildSmart_Cost_Estimate.pdf",
+
+                image: {
+                    type: "jpeg",
+                    quality: 0.98
+                },
+
+                html2canvas: {
+                    scale: 2
+                },
+
+                jsPDF: {
+                    unit: "in",
+                    format: "letter",
+                    orientation: "landscape"
+                }
+
+            };
+
+
+            html2pdf()
+                .set(opt)
+                .from(element)
+                .save();
+
+        }
+
+    </script>
+
+</body>
+
+</html>

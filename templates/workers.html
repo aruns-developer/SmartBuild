@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BuildSmart - Plan Smart. Build Better.</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Our CSS -->
+    <link rel="stylesheet" href="{{  url_for('static',filename='workers.css')  }}">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <!-- Logo -->
+            <div class="logo-area">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-house-chimney"></i>
+                </div>
+
+                <div class="logo-text">
+                    <h2>Build<span>Smart</span></h2>
+                    <p>PLAN SMART. BUILD BETTER.</p>
+                </div>
+
+            </div>
+
+
+            <!-- Navigation -->
+            <nav class="nav-menu">
+
+                <a href="/home">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <a href="cost-estimator">
+                    Cost Estimator
+                </a>
+
+                <a href="products">
+                    Products
+                </a>
+
+                <a href="workers" class="active">
+                    Workers
+                </a>
+
+                <a href="about-us">
+                    About Us
+                </a>
+
+            </nav>
+
+
+            <!-- Login Register -->
+            <div class="nav-buttons">
+
+                <a href="login" class="login-btn">
+                    <i class="fa-regular fa-user"></i>
+                    Login
+                </a>
+
+                <a href="register" class="register-btn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Register
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="workers-header">
+        <h1>Construction Workers</h1>
+        <p>Find Skilled Workers For Your Construction Project</p>
+    </div>
+
+    <div class="filter-section">
+        <select id="categoryFilter">
+            <option value="all">All Workers</option>
+            <option value="mason">Mason</option>
+            <option value="electrician">Electrician</option>
+            <option value="plumber">Plumber</option>
+            <option value="painter">Painter</option>
+            <option value="carpenter">Carpenter</option>
+            <option value="tile">Tile Fitter</option>
+            <option value="supervisor">Supervisor</option>
+        </select>
+    </div>
+
+    <div class="workers-container">
+
+        <div class="worker-card mason">
+            <h3>Ravi Kumar</h3>
+            <h4>Mason</h4>
+            <p>⭐ Experience: 8 Years</p>
+            <p>📍 Davangere</p>
+            <p>📞 987654xxxx</p>
+        </div>
+
+        <div class="worker-card electrician">
+            
+            <h3>Suresh Patel</h3>
+            <h4>Electrician</h4>
+            <p>⭐ Experience: 5 Years</p>
+            <p>📍 Davangere</p>
+            <p>📞 987654xxxx</p>
+        </div>
+
+        <div class="worker-card plumber">
+            
+            <h3>Manjunath</h3>
+            <h4>Plumber</h4>
+            <p>⭐ Experience: 6 Years</p>
+            <p>📍 Davangere</p>
+            <p>📞 987654xxxx</p>
+        </div>
+
+        <div class="worker-card painter">
+            
+            <h3>Ramesh</h3>
+            <h4>Painter</h4>
+            <p>⭐ Experience: 4 Years</p>
+            <p>📍 Davangere</p>
+            <p>📞 987654xxxx</p>
+        </div>
+
+        <div class="worker-card carpenter">
+            
+            <h3>Ganesh</h3>
+            <h4>Carpenter</h4>
+            <p>⭐ Experience: 7 Years</p>
+            <p>📍 Davangere</p>
+            <p>📞 987654xxxx</p>
+        </div>
+
+        <div class="worker-card tile">
+            
+            <h3>Prakash</h3>
+            <h4>Tile Fitter</h4>
+            <p>⭐ Experience: 5 Years</p>
+            <p>📍 Davangere</p>
+            <p>📞 987654xxxx</p>
+        </div>
+
+        <div class="worker-card supervisor">
+            
+            <h3>Mahesh</h3>
+            <h4>Supervisor</h4>
+            <p>⭐ Experience: 10 Years</p>
+            <p>📍 Davangere</p>
+            <p>📞 987654xxxx</p>
+        </div>
+
+    </div>
+
+    <script src="workers.js"></script>
+
+</body>
+</html>

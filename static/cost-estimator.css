@@ -1,0 +1,867 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+
+    background: #f5f7fa;
+
+    color: #1f2937;
+
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.container {
+    width: 100%;
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    height: 78px;
+
+    background: #071327;
+
+    color: white;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+.nav-container {
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+/* LOGO */
+
+.logo-area {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    text-decoration: none;
+
+    color: white;
+}
+
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+
+    background: #ff6b00;
+
+    border-radius: 9px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+
+.logo-text h2 {
+    font-size: 22px;
+
+    line-height: 22px;
+
+    font-weight: 800;
+}
+
+
+.logo-text h2 span {
+    color: #ff6b00;
+}
+
+
+.logo-text p {
+    font-size: 8px;
+
+    letter-spacing: 1.5px;
+
+    color: #cbd5e1;
+
+    margin-top: 4px;
+}
+
+
+/* NAV MENU */
+
+.nav-menu {
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+.nav-menu a {
+    color: #d1d5db;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    padding: 27px 0;
+
+    transition: 0.3s;
+}
+
+
+.nav-menu a:hover {
+    color: white;
+}
+
+
+.nav-menu a.active {
+    color: #ff6b00;
+
+    border-bottom:
+        2px solid #ff6b00;
+}
+
+
+.nav-menu a i {
+    margin-right: 5px;
+}
+
+
+/* LOGIN */
+
+.nav-buttons {
+    display: flex;
+
+    gap: 10px;
+}
+
+
+.login-btn,
+.register-btn {
+    text-decoration: none;
+
+    color: white;
+
+    padding: 10px 16px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    transition: 0.3s;
+}
+
+
+.login-btn {
+    border: 1px solid #64748b;
+}
+
+
+.login-btn:hover {
+    border-color: white;
+}
+
+
+.register-btn {
+    background: #ff6b00;
+}
+
+
+.register-btn:hover {
+    background: #e85d00;
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+.estimator-container {
+    padding-top: 35px;
+
+    padding-bottom: 60px;
+}
+
+
+.estimator-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.7fr)
+        minmax(320px, 1fr);
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+
+/* =========================================
+   CALCULATOR CARD
+========================================= */
+
+.calculator-card,
+.result-card {
+    background: white;
+
+    border-radius: 18px;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+.calculator-card {
+    padding: 30px;
+}
+
+
+/* TITLE */
+
+.section-title {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding-bottom: 22px;
+
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+.title-icon {
+    width: 50px;
+    height: 50px;
+
+    border-radius: 12px;
+
+    background: #fff1e8;
+
+    color: #ff6b00;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 21px;
+}
+
+
+.section-title h1 {
+    font-size: 22px;
+
+    color: #111827;
+
+    font-weight: 800;
+}
+
+
+.section-title p {
+    font-size: 12px;
+
+    color: #6b7280;
+
+    margin-top: 4px;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+
+.main-label,
+.form-group > label:first-child {
+    display: block;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #374151;
+
+    margin-bottom: 10px;
+}
+
+
+.form-group label strong {
+    color: #2563eb;
+}
+
+
+/* RANGE */
+
+input[type="range"] {
+    width: 100%;
+
+    height: 7px;
+
+    appearance: none;
+
+    background: #e5e7eb;
+
+    border-radius: 10px;
+
+    outline: none;
+}
+
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    background: #ff6b00;
+
+    cursor: pointer;
+
+    border: 3px solid white;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+
+.range-values {
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #9ca3af;
+
+    font-size: 10px;
+
+    margin-top: 7px;
+}
+
+
+/* =========================================
+   OPTION BOX
+========================================= */
+
+.option-box {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    margin-bottom: 10px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 11px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    position: relative;
+}
+
+
+.option-box:hover {
+    background: #f8fafc;
+
+    border-color: #cbd5e1;
+}
+
+
+.option-box.selected {
+    background: #eff6ff;
+
+    border-color: #93c5fd;
+}
+
+
+.option-box input {
+    width: 17px;
+    height: 17px;
+
+    accent-color: #2563eb;
+}
+
+
+.option-box div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+
+.option-box strong {
+    font-size: 13px;
+
+    color: #374151;
+}
+
+
+.option-box span {
+    font-size: 11px;
+
+    color: #6b7280;
+}
+
+
+.recommended {
+    position: absolute;
+
+    right: 12px;
+
+    background: #dbeafe;
+
+    color: #2563eb !important;
+
+    padding: 4px 8px;
+
+    border-radius: 20px;
+
+    font-size: 9px !important;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   SELECT
+========================================= */
+
+select {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 11px;
+
+    background: white;
+
+    color: #374151;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    outline: none;
+
+    cursor: pointer;
+}
+
+
+select:focus {
+    border-color: #ff6b00;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 107, 0, 0.1);
+}
+
+
+/* =========================================
+   CALCULATE BUTTON
+========================================= */
+
+.calculate-btn {
+    width: 100%;
+
+    border: none;
+
+    background: #ff6b00;
+
+    color: white;
+
+    padding: 14px;
+
+    border-radius: 11px;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 18px rgba(255, 107, 0, 0.25);
+
+    transition: 0.3s;
+}
+
+
+.calculate-btn:hover {
+    background: #e85d00;
+
+    transform: translateY(-2px);
+}
+
+
+.calculate-btn i {
+    margin-right: 8px;
+}
+
+
+/* =========================================
+   RESULT CARD
+========================================= */
+
+.result-card {
+    padding: 25px;
+
+    min-height: 500px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+}
+
+
+.hidden {
+    display: none !important;
+}
+
+
+.result-title {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+
+.result-title i {
+    color: #2563eb;
+
+    font-size: 19px;
+}
+
+
+.result-title h2 {
+    font-size: 18px;
+
+    font-weight: 800;
+
+    color: #111827;
+}
+
+
+/* TOTAL */
+
+.total-box {
+    background:
+        linear-gradient(
+            135deg,
+            #0f2b48,
+            #2563eb
+        );
+
+    color: white;
+
+    padding: 25px;
+
+    border-radius: 16px;
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 10px 25px rgba(37, 99, 235, 0.25);
+}
+
+
+.total-box p {
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+
+    font-weight: 700;
+
+    opacity: 0.8;
+}
+
+
+.total-box h2 {
+    font-size: 30px;
+
+    font-weight: 800;
+
+    margin-top: 5px;
+}
+
+
+/* BREAKDOWN */
+
+.breakdown-title {
+    font-size: 14px;
+
+    color: #111827;
+
+    margin-bottom: 12px;
+}
+
+
+.breakdown-title i {
+    color: #ef4444;
+
+    margin-right: 5px;
+}
+
+
+.breakdown > div {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 9px 0;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    font-size: 11px;
+
+    color: #6b7280;
+}
+
+
+.breakdown > div:last-child {
+    border-bottom: none;
+}
+
+
+.breakdown strong {
+    color: #111827;
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   PDF BUTTON
+========================================= */
+
+.pdf-btn {
+    width: 100%;
+
+    border: none;
+
+    background: #16a34a;
+
+    color: white;
+
+    padding: 13px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    margin-top: 25px;
+
+    transition: 0.3s;
+}
+
+
+.pdf-btn:hover {
+    background: #15803d;
+
+    transform: translateY(-2px);
+}
+
+
+.pdf-btn i {
+    margin-right: 7px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .nav-menu {
+        gap: 15px;
+    }
+
+    .nav-menu a {
+        font-size: 11px;
+    }
+
+    .estimator-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-card {
+        min-height: auto;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .navbar {
+        height: auto;
+
+        padding: 15px 0;
+    }
+
+
+    .nav-container {
+        flex-wrap: wrap;
+
+        gap: 15px;
+    }
+
+
+    .nav-menu {
+        order: 3;
+
+        width: 100%;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+    }
+
+
+    .nav-menu a {
+        padding: 5px;
+
+        font-size: 10px;
+    }
+
+
+    .nav-buttons {
+        display: none;
+    }
+
+
+    .calculator-card {
+        padding: 20px;
+    }
+
+
+    .section-title h1 {
+        font-size: 19px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .container {
+        padding-left: 15px;
+
+        padding-right: 15px;
+    }
+
+
+    .logo-text h2 {
+        font-size: 19px;
+    }
+
+
+    .section-title {
+        align-items: flex-start;
+    }
+
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+
+    .recommended {
+        display: none;
+    }
+
+}

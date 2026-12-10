@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BuildSmart - Plan Smart. Build Better.</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Our CSS -->
+    <link rel="stylesheet" href="{{  url_for('static',filename='products.css')  }}">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <!-- Logo -->
+            <div class="logo-area">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-house-chimney"></i>
+                </div>
+
+                <div class="logo-text">
+                    <h2>Build<span>Smart</span></h2>
+                    <p>PLAN SMART. BUILD BETTER.</p>
+                </div>
+
+            </div>
+
+
+            <!-- Navigation -->
+            <nav class="nav-menu">
+
+                <a href="/home">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <a href="cost-estimator">
+                    Cost Estimator
+                </a>
+
+                <a href="products" class="active">
+                    Products
+                </a>
+
+                <a href="workers">
+                    Workers
+                </a>
+
+                <a href="about-us">
+                    About Us
+                </a>
+
+            </nav>
+
+
+            <!-- Login Register -->
+            <div class="nav-buttons">
+
+                <a href="login" class="login-btn">
+                    <i class="fa-regular fa-user"></i>
+                    Login
+                </a>
+
+                <a href="register" class="register-btn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Register
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+<!-- ================= SHOPPING PAGE ================= -->
+
+<section class="shopping-container">
+
+    <h1>Construction & Building Materials Store</h1>
+
+    <p class="subtitle">
+        Find quality construction materials at affordable prices.
+    </p>
+
+
+    <!-- FILTER AREA -->
+
+    <div class="filter-box">
+
+        <div class="filter-item">
+
+            <label>Select Product Category</label>
+
+            <select id="categoryFilter">
+
+                <option value="all">All Products</option>
+
+                <option value="cement">Cement</option>
+
+                <option value="steel">Steel</option>
+
+                <option value="bricks">Bricks</option>
+
+                <option value="sand">Sand</option>
+
+                <option value="tiles">Tiles</option>
+
+                <option value="paint">Paint</option>
+
+                <option value="granite">Granite</option>
+
+            </select>
+
+        </div>
+
+
+        
+
+    </div>
+
+
+    <!-- PRODUCTS -->
+
+    <div class="products-grid" id="productsGrid">
+
+
+        <!-- ================= CEMENT ================= -->
+
+        <div class="product-card" data-category="cement">
+
+            
+
+            <small>CEMENT</small>
+
+            <h3>UltraTech PPC Cement</h3>
+
+            <p>Brand: UltraTech</p>
+
+            <p class="description">
+                High quality cement for strong and durable construction.
+            </p>
+
+            <h4>₹410 / Bag</h4>
+
+            
+
+        </div>
+
+
+        <div class="product-card" data-category="cement">
+
+
+            <small>CEMENT</small>
+
+            <h3>ACC Cement</h3>
+
+            <p>Brand: ACC</p>
+
+            <p class="description">
+                Strong cement suitable for residential construction.
+            </p>
+
+            <h4>₹420 / Bag</h4>
+
+            
+
+        </div>
+
+
+        <div class="product-card" data-category="cement">
+
+            
+            <small>CEMENT</small>
+
+            <h3>Ambuja Cement</h3>
+
+            <p>Brand: Ambuja</p>
+
+            <p class="description">
+                Reliable cement for high strength construction.
+            </p>
+
+            <h4>₹415 / Bag</h4>
+
+            
+
+        </div>
+
+
+        <div class="product-card" data-category="cement">
+
+           
+            <small>CEMENT</small>
+
+            <h3>JK Cement</h3>
+
+            <p>Brand: JK Cement</p>
+
+            <p class="description">
+                Quality cement for walls and structural work.
+            </p>
+
+            <h4>₹405 / Bag</h4>
+
+           
+
+        </div>
+
+
+        <!-- ================= STEEL ================= -->
+
+        <div class="product-card" data-category="steel">
+
+            
+
+            <small>STEEL</small>
+
+            <h3>TMT Steel Bars</h3>
+
+            <p>Brand: Tata Tiscon</p>
+
+            <p class="description">
+                High strength TMT bars for residential buildings.
+            </p>
+
+            <h4>₹68 / Kg</h4>
+
+            
+        </div>
+
+
+        <div class="product-card" data-category="steel">
+
+
+            <small>STEEL</small>
+
+            <h3>JSW TMT Steel</h3>
+
+            <p>Brand: JSW Steel</p>
+
+            <p class="description">
+                Durable steel bars for strong building structures.
+            </p>
+
+            <h4>₹70 / Kg</h4>
+
+            
+
+        </div>
+
+
+        <div class="product-card" data-category="steel">
+
+            
+            <small>STEEL</small>
+
+            <h3>SAIL TMT Bars</h3>
+
+            <p>Brand: SAIL</p>
+
+            <p class="description">
+                Strong reinforcement steel for building construction.
+            </p>
+
+            <h4>₹67 / Kg</h4>
+
+           
+
+        </div>
+
+
+        <div class="product-card" data-category="steel">
+
+            
+
+            <small>STEEL</small>
+
+            <h3>TMT Fe 500 Steel</h3>
+
+            <p>Brand: Kamdhenu</p>
+
+            <p class="description">
+                High quality Fe 500 grade steel bars.
+            </p>
+
+            <h4>₹69 / Kg</h4>
+
+            
+
+        </div>
+
+
+        <!-- ================= BRICKS ================= -->
+
+        <div class="product-card" data-category="bricks">
+
+            
+
+            <small>BRICKS</small>
+
+            <h3>Red Clay Bricks</h3>
+
+            <p>Brand: Premium</p>
+
+            <p class="description">
+                Durable bricks for walls and building construction.
+            </p>
+
+            <h4>₹9 / Piece</h4>
+
+            
+        </div>
+
+
+        <div class="product-card" data-category="bricks">
+
+            
+            <small>BRICKS</small>
+
+            <h3>Red Bricks</h3>
+
+            <p>Brand: Udhayam Bricks</p>
+
+            <p class="description">
+                Strong traditional bricks for construction.
+            </p>
+
+            <h4>₹8 / Piece</h4>
+
+           
+
+        </div>
+
+
+        <div class="product-card" data-category="bricks">
+
+           
+
+            <small>BRICKS</small>
+
+            <h3>Premium Bricks</h3>
+
+            <p>Brand: Ramco</p>
+
+            <p class="description">
+                Quality bricks for durable house construction.
+            </p>
+
+            <h4>₹10 / Piece</h4>
+
+           
+
+        </div>
+
+
+        <div class="product-card" data-category="bricks">
+
+
+            <small>BRICKS</small>
+
+            <h3>BuildMax Bricks</h3>
+
+            <p>Brand: BuildMax</p>
+
+            <p class="description">
+                Strong and reliable bricks for construction.
+            </p>
+
+            <h4>₹9 / Piece</h4>
+
+           
+
+        </div>
+
+
+        <!-- ================= SAND ================= -->
+
+        <div class="product-card" data-category="sand">
+
+           
+
+            <small>SAND</small>
+
+            <h3>Construction Sand</h3>
+
+            <p>Brand: Premium M-Sand</p>
+
+            <p class="description">
+                Clean and quality sand for concrete and plastering.
+            </p>
+
+            <h4>₹1,500 / Ton</h4>
+
+            
+
+        </div>
+
+
+        <div class="product-card" data-category="sand">
+
+           
+
+            <small>SAND</small>
+
+            <h3>Robo Sand</h3>
+
+            <p>Brand: Robo</p>
+
+            <p class="description">
+                Fine manufactured sand for construction.
+            </p>
+
+            <h4>₹1,400 / Ton</h4>
+
+            
+
+        </div>
+
+
+        <div class="product-card" data-category="sand">
+
+
+            <small>SAND</small>
+
+            <h3>River Sand</h3>
+
+            <p>Brand: Natural Sand</p>
+
+            <p class="description">
+                Natural quality sand for building work.
+            </p>
+
+            <h4>₹1,800 / Ton</h4>
+
+           
+
+        </div>
+
+
+        <div class="product-card" data-category="sand">
+
+           
+
+            <small>SAND</small>
+
+            <h3>Plastering Sand</h3>
+
+            <p>Brand: Build Sand</p>
+
+            <p class="description">
+                Fine sand suitable for plastering work.
+            </p>
+
+            <h4>₹1,300 / Ton</h4>
+
+            
+
+        </div>
+
+
+        <!-- ================= TILES ================= -->
+
+        <div class="product-card" data-category="tiles">
+
+            
+
+            <small>TILES</small>
+
+            <h3>Floor Tiles</h3>
+
+            <p>Brand: Kajaria</p>
+
+            <p class="description">
+                Stylish and durable tiles for modern homes.
+            </p>
+
+            <h4>₹55 / Sq.Ft</h4>
+
+           
+
+        </div>
+
+
+        <div class="product-card" data-category="tiles">
+
+           
+
+            <small>TILES</small>
+
+            <h3>Ceramic Tiles</h3>
+
+            <p>Brand: Somany</p>
+
+            <p class="description">
+                Elegant ceramic tiles for floors and walls.
+            </p>
+
+            <h4>₹60 / Sq.Ft</h4>
+
+            
+        </div>
+
+
+        <div class="product-card" data-category="tiles">
+
+           
+
+            <small>TILES</small>
+
+            <h3>Vitrified Tiles</h3>
+
+            <p>Brand: Orientbell</p>
+
+            <p class="description">
+                Premium vitrified tiles with modern designs.
+            </p>
+
+            <h4>₹70 / Sq.Ft</h4>
+
+           
+
+        </div>
+
+
+        <div class="product-card" data-category="tiles">
+
+           
+
+            <small>TILES</small>
+
+            <h3>Wall Tiles</h3>
+
+            <p>Brand: Johnson</p>
+
+            <p class="description">
+                Beautiful wall tiles for kitchens and bathrooms.
+            </p>
+
+            <h4>₹50 / Sq.Ft</h4>
+
+           
+
+        </div>
+
+
+        <!-- ================= PAINT ================= -->
+
+        <div class="product-card" data-category="paint">
+
+           
+
+            <small>PAINT</small>
+
+            <h3>Interior Wall Paint</h3>
+
+            <p>Brand: Asian Paints</p>
+
+            <p class="description">
+                Premium interior paint with smooth finish.
+            </p>
+
+            <h4>₹450 / Litre</h4>
+
+            
+        </div>
+
+
+        <div class="product-card" data-category="paint">
+
+            
+
+            <small>PAINT</small>
+
+            <h3>Weather Coat Paint</h3>
+
+            <p>Brand: Berger</p>
+
+            <p class="description">
+                Weather resistant exterior wall paint.
+            </p>
+
+            <h4>₹480 / Litre</h4>
+
+           
+
+        </div>
+
+
+        <div class="product-card" data-category="paint">
+
+            
+
+            <small>PAINT</small>
+
+            <h3>Premium Wall Paint</h3>
+
+            <p>Brand: Nerolac</p>
+
+            <p class="description">
+                Smooth and long-lasting wall finish.
+            </p>
+
+            <h4>₹430 / Litre</h4>
+
+           
+
+        </div>
+
+
+        <div class="product-card" data-category="paint">
+
+
+            <small>PAINT</small>
+
+            <h3>Interior Emulsion</h3>
+
+            <p>Brand: Dulux</p>
+
+            <p class="description">
+                Premium colour and smooth interior finish.
+            </p>
+
+            <h4>₹500 / Litre</h4>
+
+            
+
+        </div>
+
+
+        <!-- ================= GRANITE ================= -->
+
+        <div class="product-card" data-category="granite">
+
+
+            <small>GRANITE</small>
+
+            <h3>Black Galaxy Granite</h3>
+
+            <p>Brand: Classic Stones</p>
+
+            <p class="description">
+                Premium granite for kitchen platforms.
+            </p>
+
+            <h4>₹180 / Sq.Ft</h4>
+
+            
+
+        </div>
+
+
+        <div class="product-card" data-category="granite">
+
+            
+
+            <small>GRANITE</small>
+
+            <h3>White Granite</h3>
+
+            <p>Brand: Stone World</p>
+
+            <p class="description">
+                Elegant granite suitable for modern kitchens.
+            </p>
+
+            <h4>₹200 / Sq.Ft</h4>
+
+            
+
+        </div>
+
+
+        <div class="product-card" data-category="granite">
+
+            <small>GRANITE</small>
+
+            <h3>Premium Granite</h3>
+
+            <p>Brand: AGL</p>
+
+            <p class="description">
+                High quality granite for flooring and counters.
+            </p>
+
+            <h4>₹220 / Sq.Ft</h4>
+
+           
+        </div>
+
+
+        <div class="product-card" data-category="granite">
+
+           
+
+            <small>GRANITE</small>
+
+            <h3>South Indian Granite</h3>
+
+            <p>Brand: Stone India</p>
+
+            <p class="description">
+                Durable natural granite for construction.
+            </p>
+
+            <h4>₹190 / Sq.Ft</h4>
+
+            
+        </div>
+
+    </div>
+
+</section>
+
+<script src="products.js"></script>
+</body>
+</body>
+</html>

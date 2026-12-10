@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildSmart Login</title>
+
+    <link rel="stylesheet" href="{{  url_for('static',filename='login.css')  }}">
+
+    <link rel="stylesheet"
+    href="image.png">
+</head>
+
+<body>
+
+
+<div class="login-container">
+
+    <div class="login-box">
+
+        <h3>WELCOME BACK!</h3>
+
+        <h1>Login to <span>BuildSmart</span></h1>
+
+        <p>Login to continue to your account</p>
+        
+
+        <form method="POST">
+            
+        <div class="input-box">
+            <i class="fa-solid fa-phone"></i>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+             <span
+                onclick="togglePassword()">👁️</span>
+        </div>
+
+        <div class="captcha-row">
+
+    <div id="captcha" class="captcha-box"></div>
+
+    <button type="button"
+            onclick="generateCaptcha()"
+            class="refresh-btn">
+             🔄
+        
+    </button>
+
+
+        
+
+
+
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-shield"></i>
+            <input type="text" placeholder="Enter Captcha" required>
+        </div>
+
+        <a href="#" class="forgot">Forgot Password?</a>
+
+        <button>Login</button>
+
+        <div class="register">
+
+            Don't have an account?
+
+            <a href="register">Register</a>
+
+        </div>
+        </form>
+    </div>
+
+</div>
+<script>
+function togglePassword() {
+    let pwd = document.getElementById("password");
+
+    if (pwd.type === "password") {
+        pwd.type = "text";
+    } else {
+        pwd.type = "password";
+    }
+}
+
+function generateCaptcha(){
+
+    let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+    let captcha = "";
+
+    for(let i=0; i<5; i++){
+
+        captcha += chars.charAt(
+            Math.floor(Math.random() * chars.length)
+        );
+    }
+
+    document.getElementById("captcha").innerText = captcha;
+}
+
+generateCaptcha();
+
+</script>
+</body>
+</html>

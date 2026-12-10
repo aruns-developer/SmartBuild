@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildSmart Register</title>
+
+    <link rel="stylesheet" href="{{  url_for('static',filename='register.css')  }}">
+
+    <link rel="stylesheet"
+    href="image.png">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="register-box">
+
+        <div class="logo-circle">
+            <i class="fa-solid fa-house"></i>
+        </div>
+
+        <h3>WELCOME TO BUILDSMART</h3>
+
+        <h1>Create <span>Account</span></h1>
+
+        <p>Register to continue with BuildSmart</p>
+        
+        <form method="POST">
+
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" name="fullname" placeholder="Full Name" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-phone"></i>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password"  name="password" placeholder="Password" required>
+                <span
+                onclick="togglePassword()">👁️</span>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="confirmPassword" name="confirm_password"  placeholder="Confirm Password" required>
+                <span
+                onclick="toggleConfirmPassword()">👁️</span>
+            </div>
+
+            <div class="captcha-row">
+                <div class="captcha-box" id="captcha">
+                    A7KP9
+                </div>
+            <button type="button"
+                onclick="generateCaptcha()"
+                class="refresh-btn">
+                 🔄
+        
+            </button>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-shield"></i>
+                <input type="text" placeholder="Enter Captcha" required>
+            </div>
+
+            <button type="submit" class="register-btn">
+                Register
+            </button>
+
+            <div class="login-link">
+                Already have an account?
+                <a href="login">Login</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+    let pwd = document.getElementById("password");
+
+    if (pwd.type === "password") {
+        pwd.type = "text";
+    } else {
+        pwd.type = "password";
+    }
+}
+
+
+function toggleConfirmPassword() {
+    let pwd = document.getElementById("confirmPassword");
+
+    if (pwd.type === "password") {
+        pwd.type = "text";
+    } else {
+        pwd.type = "password";
+    }
+}
+
+
+function generateCaptcha() {
+    let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let captcha = "";
+
+    for(let i = 0; i < 5; i++) {
+        captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+
+    document.getElementById("captcha").innerText = captcha;
+}
+
+generateCaptcha();
+
+document.querySelector(".refresh-btn").addEventListener("click", generateCaptcha);
+</script>
+</body>
+</html>
