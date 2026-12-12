@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BuildSmart</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #071327;
+            color: white;
+        }
+
+        header {
+            background: #0B1B36;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            color: #FF6B00;
+            margin: 0;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 26px;
+        }
+
+        .welcome p {
+            color: #bbb;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #0B1B36;
+            padding: 25px;
+            border: 1px solid #263d5c;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            color: #FF6B00;
+        }
+
+        .card p {
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .status {
+            color: #aaa;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>BuildSmart Admin</h2>
+    <a href="/admin/logout" style="color:white;">
+        Logout
+    </a>
+</header>
+
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome, {{ admin_name }}</h1>
+        <p>Manage your BuildSmart website from one place.</p>
+        <p>Your Role: {{ admin_role }}</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Workers Management</h3>
+            <p>Manage worker information and details.</p>
+            <a href="/admin/workers" style="color: #FF6B00;">
+        Open Workers →</a>
+        </div>
+
+        <div class="card">
+            <h3>Products Management</h3>
+            <p>Manage construction materials and prices.</p>
+            <a href="/admin/products" style="color:#FF6B00;">
+        Open Products →
+    </a>
+        </div>
+
+        <div class="card">
+            <h3>Authorized Admins</h3>
+            <p>Create and manage authorized admin accounts.</p>
+            <a href="/admin/authorized" style="color:#FF6B00;">
+        Manage Admins →
+    </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

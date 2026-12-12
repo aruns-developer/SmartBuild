@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Products Management - BuildSmart</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #071327;
+            color: white;
+        }
+
+        h2, h3 {
+            color: #FF6B00;
+        }
+
+        .product {
+            background: #0B1B36;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 1px solid #263d5c;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #FF6B00;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .back {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<a class="back" href="/admin/dashboard">
+    ← Back to Dashboard
+</a>
+
+<h2>Products Management</h2>
+
+{% if admin_role == "main_admin" %}
+
+<h3>Add New Product</h3>
+
+<form method="POST" action="/admin/products/add">
+
+    <input type="text" name="name"
+           placeholder="Product Name" required>
+
+    <input type="text" name="category"
+           placeholder="Category" required>
+
+    <input type="text" name="brand"
+           placeholder="Brand">
+
+    <input type="number" step="0.01" min="0"
+           name="price" placeholder="Price" required>
+
+    <input type="text" name="unit"
+           placeholder="Unit (Bag, Kg, Piece)">
+
+    <textarea name="description"
+              placeholder="Description"></textarea>
+
+    <button type="submit">Add Product</button>
+
+</form>
+
+{% endif %}
+
+<hr>
+
+<h3>Available Products</h3>
+
+{% for product in products %}
+<div class="product">
+
+    <h3>{{ product[1] }}</h3>
+    <p>Category: {{ product[2] }}</p>
+    <p>Brand: {{ product[3] }}</p>
+    <p>Price: ₹{{ product[4] }}</p>
+    <p>Unit: {{ product[5] }}</p>
+    <p>{{ product[6] }}</p>
+
+    {% if admin_role in ["main_admin", "authorized_admin"] %}
+    <h4>Edit Product</h4>
+
+    <form method="POST"
+          action="/admin/products/edit/{{ product[0] }}">
+
+        <input name="name" value="{{ product[1] }}" required>
+        <input name="category" value="{{ product[2] }}">
+        <input name="brand" value="{{ product[3] }}">
+        <input type="number" step="0.01"
+               name="price" value="{{ product[4] }}">
+        <input name="unit" value="{{ product[5] }}">
+        <textarea name="description">{{ product[6] }}</textarea>
+
+        <button type="submit">Update Product</button>
+    </form>
+    {% endif %}
+
+    {% if admin_role == "main_admin" %}
+    <form method="POST"
+          action="/admin/products/delete/{{ product[0] }}"
+          onsubmit="return confirm('Delete this product?');">
+
+        <button type="submit">Delete Product</button>
+    </form>
+    {% endif %}
+
+</div>
+{% else %}
+<p>No products added yet.</p>
+{% endfor %}
+
+</body>
+</html>

@@ -168,6 +168,21 @@ body {
     background: #e85d00;
 }
 
+.admin-btn {
+    background: #FF6B00;
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.admin-btn:hover {
+    background: #e65c00;
+    transform: translateY(-2px);
+}
 
 
 

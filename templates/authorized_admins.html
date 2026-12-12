@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authorized Admins - BuildSmart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #071327;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: #0B1B36;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #FF6B00;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .admin {
+            background: #142b4b;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        a {
+            color: #FF6B00;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Authorized Admin Management</h2>
+
+    <h3>Create New Admin</h3>
+
+    <form method="POST" action="/admin/authorized/add">
+
+        <input type="text" name="full_name"
+               placeholder="Full Name" required>
+
+        <input type="tel" name="phone"
+               placeholder="Phone Number" required>
+
+        <input type="password" name="password"
+               placeholder="Password" required>
+
+        <button type="submit">Create Admin</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Authorized Admin List</h3>
+
+    {% for admin in admins %}
+<div class="admin">
+
+    <p>Name: {{ admin[1] }}</p>
+    <p>Phone: {{ admin[2] }}</p>
+    <p>Role: {{ admin[3] }}</p>
+
+    <form method="POST"
+          action="/admin/authorized/delete/{{ admin[0] }}"
+          onsubmit="return confirm('Remove this admin access?');">
+
+        <button type="submit">Revoke Access</button>
+
+    </form>
+
+</div>
+{% else %}
+<p>No authorized admins created yet.</p>
+{% endfor %}
+
+    <br>
+    <a href="/admin/dashboard">← Back to Dashboard</a>
+
+</div>
+</body>
+</html>

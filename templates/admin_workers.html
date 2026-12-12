@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workers Management - BuildSmart</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #071327;
+            color: white;
+        }
+
+        h2 {
+            color: #FF6B00;
+        }
+
+        .worker {
+            background: #0B1B36;
+            border: 1px solid #263d5c;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #FF6B00;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .back {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<a class="back" href="/admin/dashboard">← Back to Dashboard</a>
+
+<h2>Workers Management</h2>
+{% if admin_role == "main_admin" %}
+
+<div class="worker">
+
+    <h3>Add New Worker</h3>
+
+    <form method="POST" action="/admin/workers/add">
+
+        <input type="text" name="name"
+               placeholder="Worker Name" required>
+
+        <input type="text" name="work_type"
+               placeholder="Work Type" required>
+
+        <input type="tel" name="phone"
+               placeholder="Phone Number">
+
+        <input type="text" name="address"
+               placeholder="Address">
+
+        <textarea name="description"
+                  placeholder="Worker Description"></textarea>
+
+        <button type="submit">Add Worker</button>
+
+    </form>
+
+</div>
+
+{% endif %}
+<hr>
+
+<h3>Available Workers</h3>
+
+{% for worker in workers %}
+
+<div class="worker">
+
+    <h3>{{ worker[1] }}</h3>
+    <p>Work: {{ worker[2] }}</p>
+    <p>Phone: {{ worker[3] }}</p>
+    <p>Address: {{ worker[4] }}</p>
+    <p>{{ worker[5] }}</p>
+
+    {% if admin_role in ["main_admin", "authorized_admin"] %}
+    <h4>Edit Workers</h4>
+
+    <form method="POST"
+          action="/admin/workers/edit/{{ worker[0] }}">
+
+        <input type="text" name="name"
+               value="{{ worker[1] }}" required>
+
+        <input type="text" name="work_type"
+               value="{{ worker[2] }}">
+
+        <input type="tel" name="phone"
+               value="{{ worker[3] }}">
+
+        <input type="text" name="address"
+               value="{{ worker[4] }}">
+
+        <textarea name="description">{{ worker[5] }}</textarea>
+
+        <button type="submit">Update Worker</button>
+
+    </form>
+
+    {% endif %}
+
+    {% if admin_role == "main_admin" %}
+
+    <form method="POST"
+          action="/admin/workers/delete/{{ worker[0] }}"
+          onsubmit="return confirm('Delete this worker?');">
+
+        <button type="submit">Delete Worker</button>
+
+    </form>
+
+    {% endif %}
+
+</div>
+
+{% else %}
+
+<p>No workers added yet.</p>
+
+{% endfor %}
+
+</body>
+</html>
