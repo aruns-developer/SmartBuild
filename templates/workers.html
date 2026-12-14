@@ -104,78 +104,44 @@
             <option value="plumber">Plumber</option>
             <option value="painter">Painter</option>
             <option value="carpenter">Carpenter</option>
-            <option value="tile">Tile Fitter</option>
+            <option value="tile-fitter">Tile Fitter</option>
             <option value="supervisor">Supervisor</option>
         </select>
     </div>
+```html
+<div class="workers-container">
 
-    <div class="workers-container">
+    {% if workers %}
 
-        <div class="worker-card mason">
-            <h3>Ravi Kumar</h3>
-            <h4>Mason</h4>
-            <p>⭐ Experience: 8 Years</p>
-            <p>📍 Davangere</p>
-            <p>📞 987654xxxx</p>
+        {% for worker in workers %}
+
+        <div class="worker-card"
+             data-category="{{ worker[1]|lower|trim|replace(' ', '-') }}">
+
+            <h3>{{ worker[0] }}</h3>
+
+            <h4>{{ worker[1] }}</h4>
+
+            <p>📞 {{ worker[2] }}</p>
+
+            <p>📍 {{ worker[3] }}</p>
+
+            <p>{{ worker[4] }}</p>
+
         </div>
 
-        <div class="worker-card electrician">
-            
-            <h3>Suresh Patel</h3>
-            <h4>Electrician</h4>
-            <p>⭐ Experience: 5 Years</p>
-            <p>📍 Davangere</p>
-            <p>📞 987654xxxx</p>
-        </div>
+        {% endfor %}
 
-        <div class="worker-card plumber">
-            
-            <h3>Manjunath</h3>
-            <h4>Plumber</h4>
-            <p>⭐ Experience: 6 Years</p>
-            <p>📍 Davangere</p>
-            <p>📞 987654xxxx</p>
-        </div>
+    {% else %}
 
-        <div class="worker-card painter">
-            
-            <h3>Ramesh</h3>
-            <h4>Painter</h4>
-            <p>⭐ Experience: 4 Years</p>
-            <p>📍 Davangere</p>
-            <p>📞 987654xxxx</p>
-        </div>
+        <p>No workers available currently.</p>
 
-        <div class="worker-card carpenter">
-            
-            <h3>Ganesh</h3>
-            <h4>Carpenter</h4>
-            <p>⭐ Experience: 7 Years</p>
-            <p>📍 Davangere</p>
-            <p>📞 987654xxxx</p>
-        </div>
+    {% endif %}
 
-        <div class="worker-card tile">
-            
-            <h3>Prakash</h3>
-            <h4>Tile Fitter</h4>
-            <p>⭐ Experience: 5 Years</p>
-            <p>📍 Davangere</p>
-            <p>📞 987654xxxx</p>
-        </div>
+</div>
 
-        <div class="worker-card supervisor">
-            
-            <h3>Mahesh</h3>
-            <h4>Supervisor</h4>
-            <p>⭐ Experience: 10 Years</p>
-            <p>📍 Davangere</p>
-            <p>📞 987654xxxx</p>
-        </div>
-
-    </div>
-
-    <script src="workers.js"></script>
+<script src="{{ url_for('static', filename='workers.js') }}"></script>
+```
 
 </body>
 </html>

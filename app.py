@@ -104,14 +104,32 @@ def register():
 def products():
     if "user_id" not in session:
         return redirect("/login")
-    return render_template("products.html")
 
+    cursor.execute("""
+        SELECT id, name, category, brand, price, unit, description
+FROM products
+    """)
+
+    products = cursor.fetchall()
+    print("PRODUCTS FROM DATABASE:", products)
+
+    return render_template("products.html", products=products)
 
 @app.route("/workers")
 def workers():
     if "user_id" not in session:
         return redirect("/login")
-    return render_template("workers.html")
+
+    cursor.execute("""
+        SELECT name, work_type, phone, address, description
+        FROM workers
+    """)
+
+    workers = cursor.fetchall()
+
+    print("WORKERS DATA:", workers)
+
+    return render_template("workers.html", workers=workers)
 
 
 @app.route("/about-us")

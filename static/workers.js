@@ -1,22 +1,24 @@
 const filter = document.getElementById("categoryFilter");
 const cards = document.querySelectorAll(".worker-card");
 
-filter.addEventListener("change", function(){
+if (filter) {
+    filter.addEventListener("change", function () {
 
-    const value = this.value;
+        const selected = this.value.toLowerCase().trim();
 
-    cards.forEach(card => {
+        cards.forEach(card => {
 
-        if(value === "all"){
-            card.style.display = "block";
-        }
-        else if(card.classList.contains(value)){
-            card.style.display = "block";
-        }
-        else{
-            card.style.display = "none";
-        }
+            const category = card.dataset.category.toLowerCase().trim();
 
+            console.log("Worker Category:", category);
+            console.log("Selected Category:", selected);
+
+            if (selected === "all" || category === selected) {
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
+
+        });
     });
-
-});
+}
