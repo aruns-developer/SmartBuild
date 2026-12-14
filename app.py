@@ -59,6 +59,10 @@ def login():
         sql = "SELECT * FROM users WHERE phone=%s AND password=%s"
         values = (phone, password)
 
+        db.ping(reconnect=True, attempts=3, delay=2)
+
+        cursor = db.cursor()
+
         cursor.execute(sql, values)
 
         user = cursor.fetchone()
